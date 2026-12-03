@@ -1,0 +1,12 @@
+# The Astro site lives in the callous-crater/ subfolder of this repository.
+[build]
+  base = "callous-crater"
+  # Install dependencies from the lockfile first so the `astro` CLI is available
+  # even when the build environment doesn't run its own install step.
+  command = "npm ci && npm run build"
+  # Relative to the base directory: Astro writes its static output to dist/.
+  publish = "dist"
+
+[build.environment]
+  # Astro 4 supports Node ^18.17.1, ^20.3.0 or >=21; pin to an LTS line.
+  NODE_VERSION = "22"
